@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>门店管理系统 - 简约版</title>
+    <meta name="description" content="线下零售门店管理移动应用 - 督导简约版">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- 版本3: 极简主义设计 - 灵感来自Yoobic -->
+    <div class="app-container">
+        <!-- Minimal Header -->
+        <header class="minimal-header">
+            <button class="menu-btn" id="menuBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <h1 class="app-logo">Store<span>Pro</span></h1>
+            <button class="profile-btn" id="profileBtn">
+                <div class="profile-avatar">李</div>
+            </button>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <p class="hero-date">12月11日 星期三</p>
+                <h2 class="hero-title">今日业绩</h2>
+                <div class="hero-metric">
+                    <span class="metric-value">1,247</span>
+                    <span class="metric-suffix">台</span>
+                </div>
+                <div class="hero-submetric">
+                    <span class="submetric-label">目标完成</span>
+                    <span class="submetric-value">78%</span>
+                    <span class="submetric-trend positive">+12%</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <svg viewBox="0 0 200 200" class="circular-progress">
+                    <circle cx="100" cy="100" r="90" class="progress-bg"></circle>
+                    <circle cx="100" cy="100" r="90" class="progress-bar"
+                        style="stroke-dasharray: 440; stroke-dashoffset: 97;"></circle>
+                    <text x="100" y="95" text-anchor="middle" class="progress-percent">78</text>
+                    <text x="100" y="115" text-anchor="middle" class="progress-label">%</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Status Bar -->
+        <section class="status-bar">
+            <div class="status-item completed">
+                <div class="status-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <span class="status-text">签到</span>
+            </div>
+            <div class="status-item completed">
+                <div class="status-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <span class="status-text">销量</span>
+            </div>
+            <div class="status-item completed">
+                <div class="status-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <span class="status-text">库存</span>
+            </div>
+            <div class="status-item pending">
+                <div class="status-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                    </svg>
+                </div>
+                <span class="status-text">巡店</span>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-container">
+            <!-- Key Metrics -->
+            <section class="metrics-section">
+                <h3 class="section-heading">核心指标</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-name">高端机占比</span>
+                            <span class="metric-change up">+5%</span>
+                        </div>
+                        <div class="metric-main">
+                            <span class="metric-number">32.5</span>
+                            <span class="metric-unit">%</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill" style="width: 32.5%"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-name">销售额</span>
+                            <span class="metric-change up">+12%</span>
+                        </div>
+                        <div class="metric-main">
+                            <span class="metric-number">428</span>
+                            <span class="metric-unit">K</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill" style="width: 71%"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-name">活跃促销员</span>
+                            <span class="metric-change neutral">—</span>
+                        </div>
+                        <div class="metric-main">
+                            <span class="metric-number">45</span>
+                            <span class="metric-unit">人</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alerts -->
+            <section class="alerts-section">
+                <div class="section-header">
+                    <h3 class="section-heading">预警</h3>
+                    <span class="alert-badge">3</span>
+                </div>
+                <div class="alerts-container">
+                    <div class="alert-item priority-high">
+                        <div class="alert-left">
+                            <div class="alert-priority"></div>
+                            <div class="alert-content">
+                                <h4 class="alert-title">库存不足</h4>
+                                <p class="alert-desc">南京路店 · iPhone 15 Pro · 8台</p>
+                            </div>
+                        </div>
+                        <button class="alert-action">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="alert-item priority-medium">
+                        <div class="alert-left">
+                            <div class="alert-priority"></div>
+                            <div class="alert-content">
+                                <h4 class="alert-title">上报逾期</h4>
+                                <p class="alert-desc">淮海路店 · 张伟 · 昨日销量</p>
+                            </div>
+                        </div>
+                        <button class="alert-action">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="alert-item priority-low">
+                        <div class="alert-left">
+                            <div class="alert-priority"></div>
+                            <div class="alert-content">
+                                <h4 class="alert-title">目标达成</h4>
+                                <p class="alert-desc">人民广场店 · 105% · 超额25台</p>
+                            </div>
+                        </div>
+                        <button class="alert-action">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks -->
+            <section class="tasks-section">
+                <div class="section-header">
+                    <h3 class="section-heading">待办</h3>
+                    <span class="task-count">7项</span>
+                </div>
+                <div class="tasks-list">
+                    <label class="task-item">
+                        <input type="checkbox" class="task-checkbox">
+                        <span class="task-checkmark"></span>
+                        <div class="task-info">
+                            <span class="task-title">审核南京路店本周销售数据</span>
+                            <span class="task-due">今天 18:00</span>
+                        </div>
+                    </label>
+
+                    <label class="task-item">
+                        <input type="checkbox" class="task-checkbox">
+                        <span class="task-checkmark"></span>
+                        <div class="task-info">
+                            <span class="task-title">完成新员工培训考核</span>
+                            <span class="task-due">明天 12:00</span>
+                        </div>
+                    </label>
+
+                    <label class="task-item">
+                        <input type="checkbox" class="task-checkbox" checked>
+                        <span class="task-checkmark"></span>
+                        <div class="task-info">
+                            <span class="task-title">提交月度巡店报告</span>
+                            <span class="task-due">已完成</span>
+                        </div>
+                    </label>
+
+                    <label class="task-item">
+                        <input type="checkbox" class="task-checkbox">
+                        <span class="task-checkmark"></span>
+                        <div class="task-info">
+                            <span class="task-title">跟进低库存门店补货</span>
+                            <span class="task-due">今天 20:00</span>
+                        </div>
+                    </label>
+                </div>
+                <button class="view-all-tasks">查看全部7项任务</button>
+            </section>
+
+            <!-- Team Overview -->
+            <section class="team-section">
+                <div class="section-header">
+                    <h3 class="section-heading">团队</h3>
+                    <select class="team-filter">
+                        <option>全部</option>
+                        <option>优秀</option>
+                        <option>需关注</option>
+                    </select>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card excellent">
+                        <div class="team-card-header">
+                            <div class="team-member-avatar">张</div>
+                            <div class="team-member-info">
+                                <h4 class="team-member-name">张伟</h4>
+                                <p class="team-member-role">南京路店</p>
+                            </div>
+                            <div class="team-badge">🏆</div>
+                        </div>
+                        <div class="team-stats">
+                            <div class="team-stat">
+                                <span class="stat-label">销量</span>
+                                <span class="stat-value">156</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="stat-label">完成率</span>
+                                <span class="stat-value success">100%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card good">
+                        <div class="team-card-header">
+                            <div class="team-member-avatar">李</div>
+                            <div class="team-member-info">
+                                <h4 class="team-member-name">李娜</h4>
+                                <p class="team-member-role">淮海路店</p>
+                            </div>
+                        </div>
+                        <div class="team-stats">
+                            <div class="team-stat">
+                                <span class="stat-label">销量</span>
+                                <span class="stat-value">142</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="stat-label">完成率</span>
+                                <span class="stat-value success">95%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card attention">
+                        <div class="team-card-header">
+                            <div class="team-member-avatar">王</div>
+                            <div class="team-member-info">
+                                <h4 class="team-member-name">王强</h4>
+                                <p class="team-member-role">人民广场店</p>
+                            </div>
+                            <div class="team-badge alert">!</div>
+                        </div>
+                        <div class="team-stats">
+                            <div class="team-stat">
+                                <span class="stat-label">销量</span>
+                                <span class="stat-value">98</span>
+                            </div>
+                            <div class="team-stat">
+                                <span class="stat-label">完成率</span>
+                                <span class="stat-value warning">65%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="view-all-team">查看全部45人</button>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions-section">
+                <h3 class="section-heading">快速操作</h3>
+                <div class="quick-actions-list">
+                    <button class="quick-action-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                            </path>
+                        </svg>
+                        <span>库存管理</span>
+                    </button>
+                    <button class="quick-action-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                        <span>巡店报告</span>
+                    </button>
+                    <button class="quick-action-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                        <span>数据分析</span>
+                    </button>
+                    <button class="quick-action-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                        <span>培训课程</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Notification Badge -->
+        <div class="floating-notification" id="floatingNotif">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notification-count">5</span>
+        </div>
+
+        <!-- Bottom Tab Bar -->
+        <nav class="tab-bar">
+            <button class="tab-item active">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>概览</span>
+            </button>
+            <button class="tab-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                </svg>
+                <span>门店</span>
+            </button>
+            <button class="tab-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>数据</span>
+            </button>
+            <button class="tab-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>我的</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

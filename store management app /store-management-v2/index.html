@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>门店管理系统 - 卡片版</title>
+    <meta name="description" content="线下零售门店管理移动应用 - 督导卡片版">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- 版本2: 现代卡片式设计 - 灵感来自Retail Zipline -->
+    <div class="app-wrapper">
+        <!-- Floating Header -->
+        <header class="floating-header">
+            <div class="header-top">
+                <div class="greeting">
+                    <h1 class="greeting-text">早上好，李明 👋</h1>
+                    <p class="greeting-subtitle">今天是 12月11日 星期三</p>
+                </div>
+                <div class="header-icons">
+                    <button class="icon-bubble" id="searchBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                    <button class="icon-bubble has-notification" id="bellBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-dot"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Daily Actions Card -->
+            <section class="card daily-actions-card">
+                <div class="card-header">
+                    <h2 class="card-title">今日必做</h2>
+                    <span class="completion-badge">3/4 完成</span>
+                </div>
+                <div class="daily-actions-grid">
+                    <div class="daily-action completed">
+                        <div class="action-check">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="action-info">
+                            <span class="action-name">每日签到</span>
+                            <span class="action-time">08:45 完成</span>
+                        </div>
+                    </div>
+
+                    <div class="daily-action completed">
+                        <div class="action-check">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="action-info">
+                            <span class="action-name">销量上报</span>
+                            <span class="action-time">10:30 完成</span>
+                        </div>
+                    </div>
+
+                    <div class="daily-action completed">
+                        <div class="action-check">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="action-info">
+                            <span class="action-name">库存上报</span>
+                            <span class="action-time">11:15 完成</span>
+                        </div>
+                    </div>
+
+                    <div class="daily-action pending">
+                        <div class="action-check">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <circle cx="12" cy="12" r="10"></circle>
+                            </svg>
+                        </div>
+                        <div class="action-info">
+                            <span class="action-name">巡店检查</span>
+                            <span class="action-time">待完成</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Performance Snapshot -->
+            <section class="card performance-snapshot">
+                <div class="card-header">
+                    <h2 class="card-title">业绩快照</h2>
+                    <button class="view-details-btn">详情 →</button>
+                </div>
+
+                <div class="performance-hero">
+                    <div class="hero-stat">
+                        <span class="hero-label">本月销量</span>
+                        <div class="hero-value-group">
+                            <span class="hero-value">1,247</span>
+                            <span class="hero-unit">台</span>
+                        </div>
+                        <div class="hero-progress">
+                            <div class="hero-progress-bar">
+                                <div class="hero-progress-fill" style="width: 78%">
+                                    <span class="progress-glow"></span>
+                                </div>
+                            </div>
+                            <span class="hero-progress-text">目标 78% · 还需 353台</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-grid">
+                    <div class="perf-mini-card">
+                        <div class="perf-icon gradient-1">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="perf-data">
+                            <span class="perf-value">32.5%</span>
+                            <span class="perf-label">高端机占比</span>
+                        </div>
+                        <div class="perf-trend up">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3">
+                                <polyline points="18 15 12 9 6 15"></polyline>
+                            </svg>
+                            <span>+5%</span>
+                        </div>
+                    </div>
+
+                    <div class="perf-mini-card">
+                        <div class="perf-icon gradient-2">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="perf-data">
+                            <span class="perf-value">¥428K</span>
+                            <span class="perf-label">销售额</span>
+                        </div>
+                        <div class="perf-trend up">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3">
+                                <polyline points="18 15 12 9 6 15"></polyline>
+                            </svg>
+                            <span>+12%</span>
+                        </div>
+                    </div>
+
+                    <div class="perf-mini-card">
+                        <div class="perf-icon gradient-3">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="8.5" cy="7" r="4"></circle>
+                                <polyline points="17 11 19 13 23 9"></polyline>
+                            </svg>
+                        </div>
+                        <div class="perf-data">
+                            <span class="perf-value">45</span>
+                            <span class="perf-label">活跃促销员</span>
+                        </div>
+                        <div class="perf-trend neutral">
+                            <span>—</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Access -->
+            <section class="card quick-access">
+                <div class="card-header">
+                    <h2 class="card-title">快速访问</h2>
+                </div>
+                <div class="quick-access-grid">
+                    <button class="quick-btn">
+                        <div class="quick-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path
+                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                                </path>
+                            </svg>
+                        </div>
+                        <span class="quick-label">库存管理</span>
+                    </button>
+
+                    <button class="quick-btn">
+                        <div class="quick-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </div>
+                        <span class="quick-label">巡店报告</span>
+                    </button>
+
+                    <button class="quick-btn">
+                        <div class="quick-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                        </div>
+                        <span class="quick-label">数据分析</span>
+                    </button>
+
+                    <button class="quick-btn">
+                        <div class="quick-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                            </svg>
+                        </div>
+                        <span class="quick-label">培训课程</span>
+                        <span class="quick-badge">新</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Alerts Section -->
+            <section class="card alerts-section">
+                <div class="card-header">
+                    <h2 class="card-title">预警通知</h2>
+                    <span class="alert-count">3条</span>
+                </div>
+                <div class="alerts-list">
+                    <div class="alert-card critical">
+                        <div class="alert-indicator"></div>
+                        <div class="alert-content-wrapper">
+                            <div class="alert-header-row">
+                                <span class="alert-type">库存预警</span>
+                                <span class="alert-timestamp">5分钟前</span>
+                            </div>
+                            <h3 class="alert-message">南京路旗舰店 iPhone 15 Pro 库存不足</h3>
+                            <p class="alert-detail">当前库存: 8台 · 安全库存: 20台</p>
+                            <button class="alert-cta">立即处理</button>
+                        </div>
+                    </div>
+
+                    <div class="alert-card warning">
+                        <div class="alert-indicator"></div>
+                        <div class="alert-content-wrapper">
+                            <div class="alert-header-row">
+                                <span class="alert-type">上报逾期</span>
+                                <span class="alert-timestamp">1小时前</span>
+                            </div>
+                            <h3 class="alert-message">淮海路店促销员张伟未上报销量</h3>
+                            <p class="alert-detail">昨日销量数据未按时提交</p>
+                            <button class="alert-cta">查看详情</button>
+                        </div>
+                    </div>
+
+                    <div class="alert-card info">
+                        <div class="alert-indicator"></div>
+                        <div class="alert-content-wrapper">
+                            <div class="alert-header-row">
+                                <span class="alert-type">目标提醒</span>
+                                <span class="alert-timestamp">2小时前</span>
+                            </div>
+                            <h3 class="alert-message">人民广场店已完成月度目标</h3>
+                            <p class="alert-detail">完成率: 105% · 超额完成 25台</p>
+                            <button class="alert-cta">发送祝贺</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Performance -->
+            <section class="card team-performance">
+                <div class="card-header">
+                    <h2 class="card-title">团队表现</h2>
+                    <select class="store-filter">
+                        <option>全部门店</option>
+                        <option>南京路旗舰店</option>
+                        <option>淮海路店</option>
+                        <option>人民广场店</option>
+                    </select>
+                </div>
+
+                <div class="team-stats-row">
+                    <div class="team-stat">
+                        <span class="stat-number">15</span>
+                        <span class="stat-label">管理门店</span>
+                    </div>
+                    <div class="team-stat">
+                        <span class="stat-number">45</span>
+                        <span class="stat-label">下级促销员</span>
+                    </div>
+                    <div class="team-stat">
+                        <span class="stat-number">92%</span>
+                        <span class="stat-label">任务完成率</span>
+                    </div>
+                </div>
+
+                <div class="team-members-list">
+                    <div class="team-member-card top-performer">
+                        <div class="member-avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%234facfe'/%3E%3Ctext x='50' y='50' text-anchor='middle' dy='.3em' fill='white' font-size='40' font-family='Inter'%3E张%3C/text%3E%3C/svg%3E"
+                                alt="张伟">
+                            <span class="member-badge">🏆</span>
+                        </div>
+                        <div class="member-info">
+                            <h4 class="member-name">张伟</h4>
+                            <p class="member-store">南京路旗舰店</p>
+                        </div>
+                        <div class="member-stats">
+                            <div class="member-stat-item">
+                                <span class="stat-value">156</span>
+                                <span class="stat-name">销量</span>
+                            </div>
+                            <div class="member-stat-item">
+                                <span class="stat-value success">100%</span>
+                                <span class="stat-name">完成率</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-member-card">
+                        <div class="member-avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23f093fb'/%3E%3Ctext x='50' y='50' text-anchor='middle' dy='.3em' fill='white' font-size='40' font-family='Inter'%3E李%3C/text%3E%3C/svg%3E"
+                                alt="李娜">
+                        </div>
+                        <div class="member-info">
+                            <h4 class="member-name">李娜</h4>
+                            <p class="member-store">淮海路店</p>
+                        </div>
+                        <div class="member-stats">
+                            <div class="member-stat-item">
+                                <span class="stat-value">142</span>
+                                <span class="stat-name">销量</span>
+                            </div>
+                            <div class="member-stat-item">
+                                <span class="stat-value success">95%</span>
+                                <span class="stat-name">完成率</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-member-card needs-attention">
+                        <div class="member-avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23fa709a'/%3E%3Ctext x='50' y='50' text-anchor='middle' dy='.3em' fill='white' font-size='40' font-family='Inter'%3E王%3C/text%3E%3C/svg%3E"
+                                alt="王强">
+                            <span class="member-badge alert">!</span>
+                        </div>
+                        <div class="member-info">
+                            <h4 class="member-name">王强</h4>
+                            <p class="member-store">人民广场店</p>
+                        </div>
+                        <div class="member-stats">
+                            <div class="member-stat-item">
+                                <span class="stat-value">98</span>
+                                <span class="stat-name">销量</span>
+                            </div>
+                            <div class="member-stat-item">
+                                <span class="stat-value warning">65%</span>
+                                <span class="stat-name">完成率</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="view-all-team-btn">
+                    查看全部45名促销员
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </section>
+
+            <!-- Messages Preview -->
+            <section class="card messages-preview">
+                <div class="card-header">
+                    <h2 class="card-title">最新消息</h2>
+                    <button class="view-all-link">全部</button>
+                </div>
+                <div class="messages-list">
+                    <div class="message-item unread">
+                        <div class="message-avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23667eea'/%3E%3Ctext x='50' y='50' text-anchor='middle' dy='.3em' fill='white' font-size='40' font-family='Inter'%3E区%3C/text%3E%3C/svg%3E"
+                                alt="区域经理">
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-sender">区域经理</span>
+                                <span class="message-time">10:30</span>
+                            </div>
+                            <p class="message-preview">本周销售会议改至周五下午3点...</p>
+                        </div>
+                        <span class="unread-indicator"></span>
+                    </div>
+
+                    <div class="message-item">
+                        <div class="message-avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%234facfe'/%3E%3Ctext x='50' y='50' text-anchor='middle' dy='.3em' fill='white' font-size='40' font-family='Inter'%3E系%3C/text%3E%3C/svg%3E"
+                                alt="系统通知">
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-sender">系统通知</span>
+                                <span class="message-time">昨天</span>
+                            </div>
+                            <p class="message-preview">新培训课程已上线，请及时学习</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Action Button -->
+        <button class="fab" id="fabBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+        </button>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-navigation">
+            <button class="nav-btn active">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                </svg>
+                <span>首页</span>
+            </button>
+            <button class="nav-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>门店</span>
+            </button>
+            <button class="nav-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>数据</span>
+            </button>
+            <button class="nav-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>我的</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

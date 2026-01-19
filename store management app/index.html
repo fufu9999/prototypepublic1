@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>门店管理系统 - 三版对比</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.125rem;
+            margin-bottom: 3rem;
+        }
+
+        .versions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .version-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .version-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .version-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .version-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .version-card.v2 .version-number {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .version-card.v3 .version-number {
+            background: linear-gradient(135deg, #000000 0%, #434343 100%);
+        }
+
+        .version-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1F2937;
+        }
+
+        .version-subtitle {
+            font-size: 1rem;
+            color: #6B7280;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #E5E7EB;
+            color: #374151;
+            font-size: 0.9375rem;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #10B981;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            margin-right: 0.75rem;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .view-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .version-card.v2 .view-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 4px 12px rgba(240, 147, 251, 0.4);
+        }
+
+        .version-card.v3 .view-btn {
+            background: linear-gradient(135deg, #000000 0%, #434343 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .view-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .version-card.v2 .view-btn:hover {
+            box-shadow: 0 8px 20px rgba(240, 147, 251, 0.6);
+        }
+
+        .version-card.v3 .view-btn:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .comparison-table {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow-x: auto;
+        }
+
+        .comparison-table h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #1F2937;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        th {
+            background: #F9FAFB;
+            font-weight: 700;
+            color: #1F2937;
+        }
+
+        td {
+            color: #374151;
+        }
+
+        .check {
+            color: #10B981;
+            font-weight: 700;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 3rem;
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .versions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>门店管理系统</h1>
+        <p class="subtitle">三个设计版本 · 选择最适合您的方案</p>
+
+        <div class="versions-grid">
+            <!-- Version 1 -->
+            <div class="version-card v1">
+                <div class="version-header">
+                    <span class="version-number">版本 1</span>
+                    <h2 class="version-title">专业数据驱动版</h2>
+                    <p class="version-subtitle">灵感来自 Salesforce Field Service</p>
+                </div>
+
+                <ul class="features-list">
+                    <li>丰富的数据可视化</li>
+                    <li>环形图与趋势线</li>
+                    <li>紫色系渐变设计</li>
+                    <li>高信息密度</li>
+                    <li>流畅动画效果</li>
+                </ul>
+
+                <a href="store-management-v1/index.html" class="view-btn" target="_blank">
+                    查看版本1 →
+                </a>
+            </div>
+
+            <!-- Version 2 -->
+            <div class="version-card v2">
+                <div class="version-header">
+                    <span class="version-number">版本 2</span>
+                    <h2 class="version-title">现代卡片式设计</h2>
+                    <p class="version-subtitle">灵感来自 Retail Zipline</p>
+                </div>
+
+                <ul class="features-list">
+                    <li>卡片式信息架构</li>
+                    <li>多彩渐变色系</li>
+                    <li>任务导向设计</li>
+                    <li>丰富微交互</li>
+                    <li>浮动操作按钮</li>
+                </ul>
+
+                <a href="store-management-v2/index.html" class="view-btn" target="_blank">
+                    查看版本2 →
+                </a>
+            </div>
+
+            <!-- Version 3 -->
+            <div class="version-card v3">
+                <div class="version-header">
+                    <span class="version-number">版本 3</span>
+                    <h2 class="version-title">极简主义设计</h2>
+                    <p class="version-subtitle">灵感来自 Yoobic</p>
+                </div>
+
+                <ul class="features-list">
+                    <li>黑白极简配色</li>
+                    <li>内容优先原则</li>
+                    <li>4px网格系统</li>
+                    <li>快速加载性能</li>
+                    <li>纯粹扁平设计</li>
+                </ul>
+
+                <a href="store-management-v3/index.html" class="view-btn" target="_blank">
+                    查看版本3 →
+                </a>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="comparison-table">
+            <h2>功能对比</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>版本1</th>
+                        <th>版本2</th>
+                        <th>版本3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>业绩数据看板</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓</td>
+                    </tr>
+                    <tr>
+                        <td>每日必做任务</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓</td>
+                    </tr>
+                    <tr>
+                        <td>预警通知</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓</td>
+                    </tr>
+                    <tr>
+                        <td>团队管理</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓</td>
+                    </tr>
+                    <tr>
+                        <td>数据可视化</td>
+                        <td class="check">✓✓✓</td>
+                        <td class="check">✓✓</td>
+                        <td class="check">✓</td>
+                    </tr>
+                    <tr>
+                        <td>视觉吸引力</td>
+                        <td class="check">✓✓</td>
+                        <td class="check">✓✓✓</td>
+                        <td class="check">✓</td>
+                    </tr>
+                    <tr>
+                        <td>加载性能</td>
+                        <td class="check">✓✓</td>
+                        <td class="check">✓✓</td>
+                        <td class="check">✓✓✓</td>
+                    </tr>
+                    <tr>
+                        <td>适合用户</td>
+                        <td>数据分析型督导</td>
+                        <td>年轻团队</td>
+                        <td>效率优先用户</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>开发时间: 2025年12月 · 设计版本: v1.0</p>
+            <p>所有版本均为纯HTML/CSS/JavaScript实现，可直接在浏览器中打开</p>
+        </div>
+    </div>
+</body>
+
+</html>
